@@ -13,12 +13,12 @@ PostgreSQL on first use. The client never talks to PokéAPI.
 
 ## Stack
 
-Java 17 · Spring Boot 3.5 · Spring Web, Data JPA, Security (JWT), Validation · PostgreSQL 16 ·
+Java 25 · Spring Boot 3.5 · Spring Web, Data JPA, Security (JWT), Validation · PostgreSQL 16 ·
 Flyway · springdoc-openapi · Actuator · JUnit 5, Mockito, Testcontainers, WireMock, ArchUnit, JaCoCo · Docker
 
 ## Running locally
 
-Requirements: JDK 17 and Docker.
+Requirements: JDK 25 and Docker.
 
 ```bash
 cp .env.example .env          # then edit the values

@@ -4,10 +4,11 @@ These conventions apply to every contributor, human or AI agent. Read them befor
 
 ## The rule that overrides everything else
 
-**Only the developer commits and pushes.** No agent, script or automation ever runs `git commit`,
-`git push`, or opens and merges a pull request. An agent may create branches and GitHub Issues, and
-must finish a unit of work by handing over: the target branch, the changed files, and a ready-to-use
-commit message. The developer reviews it, commits and pushes.
+**Only the developer runs `git` and `gh`.** No agent, script or automation ever runs any `git` or
+`gh` command: no branches, commits, pushes, Issues or pull requests. An agent finishes a unit of work
+by handing over ready-to-paste commands: the `gh issue create` calls, the branch command, the changed
+files, a Conventional Commits message, the push and the `gh pr create`. The developer reviews and
+runs each one. Agents may run build and test commands (`./mvnw`, `docker compose`) to validate gates.
 
 An agent must not start the next task while the previous one sits uncommitted without saying so.
 
@@ -59,7 +60,7 @@ A unit of work is done when all of these hold:
 
 ## Code conventions
 
-- Java 17, Spring Boot 3.5. No new technology without justifying it and asking first.
+- Java 25, Spring Boot 3.5. No new technology without justifying it and asking first.
 - Constructor injection only. Field `@Autowired` is not used.
 - Controllers are thin: input validation and delegation, zero business logic.
 - Request and response DTOs are `record`s. JPA entities are never exposed by a controller.
