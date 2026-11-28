@@ -40,8 +40,13 @@ class PokeApiClientTest {
 
     @BeforeEach
     void setUp() {
-        client = new PokeApiClient(RestClient.builder(), new PokeApiProperties(
-                pokeApi.baseUrl(), Duration.ofSeconds(1), Duration.ofSeconds(1)));
+        // Generous timeout: the first request in a fresh JVM can be slow on a loaded machine.
+        client = clientWithReadTimeout(Duration.ofSeconds(10));
+    }
+
+    private static PokeApiClient clientWithReadTimeout(Duration readTimeout) {
+        return new PokeApiClient(RestClient.builder(), new PokeApiProperties(
+                pokeApi.baseUrl(), Duration.ofSeconds(5), readTimeout));
     }
 
     @Test
@@ -131,8 +136,10 @@ class PokeApiClientTest {
 
     @Test
     void timeoutBecomesUnavailable() {
-        pokeApi.stubFor(get("/move/tackle").willReturn(okJson("{}").withFixedDelay(1500)));
+        pokeApi.stubFor(get("/move/tackle").willReturn(okJson("{}").withFixedDelay(2000)));
+        PokeApiClient impatientClient = clientWithReadTimeout(Duration.ofMillis(300));
 
-        assertThatThrownBy(() -> client.fetchMove("tackle")).isInstanceOf(PokeApiUnavailableException.class);
+        assertThatThrownBy(() -> impatientClient.fetchMove("tackle"))
+                .isInstanceOf(PokeApiUnavailableException.class);
     }
 }
