@@ -33,6 +33,20 @@ The `dev` profile is the default.
 | http://localhost:8080/swagger-ui.html | API documentation |
 | http://localhost:8080/actuator/health | Health check |
 
+## Catalog
+
+Public, read-only. The first request for an entry fetches it from PokéAPI and stores it; every later
+request is served from PostgreSQL. Names are PokéAPI slugs (`mr-mime`, `swords-dance`), case-insensitive.
+
+| Endpoint | |
+|---|---|
+| `GET /api/pokemon?search=&page=&size=&sort=` | Paginated species search (`size` ≤ 100) |
+| `GET /api/pokemon/{name}` | Types, base stats, sprites, learnable moves |
+| `GET /api/moves/{name}` | Power, accuracy, PP, priority, target, ailment and stat changes |
+
+The Gen 6+ type effectiveness matrix lives in `src/main/resources/data/type-chart.json` (all 324
+pairs, cross-checked against PokéAPI's `damage_relations`).
+
 ## Tests
 
 ```bash
