@@ -21,6 +21,7 @@
         <java.version>25</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <springdoc.version>2.9.1</springdoc.version>
+        <wiremock.version>3.13.2</wiremock.version>
         <archunit.version>1.5.0</archunit.version>
         <jacoco.version>0.8.16</jacoco.version>
     </properties>
@@ -101,6 +102,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-testcontainers</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Standalone jar shades Jetty, so it cannot clash with the embedded Tomcat. -->
+        <dependency>
+            <groupId>org.wiremock</groupId>
+            <artifactId>wiremock-standalone</artifactId>
+            <version>${wiremock.version}</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

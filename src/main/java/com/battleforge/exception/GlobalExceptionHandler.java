@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.UUID;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -75,6 +76,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleResourceNotFound(ResourceNotFoundException ex) {
         return problem(HttpStatus.NOT_FOUND, "resource-not-found", "Resource not found", ex.getMessage());
+    }
+
+    /** Raised by Spring Data when a client sorts by a field that does not exist (?sort=foo). */
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ProblemDetail handleUnknownSortProperty(PropertyReferenceException ex) {
+        return problem(HttpStatus.BAD_REQUEST, "invalid-sort", "Invalid sort",
+                "Cannot sort by '%s'.".formatted(ex.getPropertyName()));
+    }
+
+    @ExceptionHandler(PokeApiUnavailableException.class)
+    public ProblemDetail handlePokeApiUnavailable(PokeApiUnavailableException ex) {
+        log.warn("{}", ex.getMessage(), ex);
+        return problem(HttpStatus.SERVICE_UNAVAILABLE, "catalog-source-unavailable", "Catalog source unavailable",
+                "This entry is not cached yet and PokeAPI could not be reached. Try again shortly.");
     }
 
     @ExceptionHandler(InvalidBattleActionException.class)
