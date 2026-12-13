@@ -20,6 +20,9 @@ nbproject/
 .DS_Store
 Thumbs.db
 
+# Local git/gh hand-off scripts the agent writes for the developer to review and run
+git-scripts/
+
 # Logs and reports
 *.log
 logs/
